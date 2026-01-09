@@ -1,4 +1,4 @@
-# PharmaPulse — Social Listening + Drug Review Analytics + Recommender (ZS-style)
+# PharmaPulse — Social Listening + Drug Review Analytics + Recommender 
 
 PharmaPulse is a portfolio-grade project that mirrors a real consulting analytics engagement:
 - **Social listening / text mining** on patient drug reviews (topics, sentiment signals)
@@ -6,9 +6,6 @@ PharmaPulse is a portfolio-grade project that mirrors a real consulting analytic
 - **High-dimensional modeling** (TF‑IDF + metadata → predictive model)
 - **Retrieval** (semantic-like search over reviews using vector similarity)
 - **Recommender** (condition-aware ranking using learned preference signals)
-
-> This repo is designed to be runnable **locally** on a laptop. It also mirrors a “big data” layout
-(Bronze/Silver/Gold tables) to map cleanly to Spark/Databricks/Azure language for resumes.
 
 ---
 
