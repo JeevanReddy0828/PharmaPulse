@@ -32,44 +32,44 @@ Pharmaceutical companies need to understand:
 │                           PharmaPulse Architecture                          │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐                  │
-│  │   Raw Data   │───▶│    Bronze    │───▶│    Silver    │───▶ Gold Tables  │
-│  │  (215K rows) │    │  (Cleaned)   │    │ (Enriched)   │                  │
-│  └──────────────┘    └──────────────┘    └──────────────┘                  │
+│  ┌──────────────┐    ┌──────────────┐     ┌──────────────┐                  │
+│  │   Raw Data   │───▶│    Bronze    │───▶│    Silver   │───▶ Gold Tables  │
+│  │  (215K rows) │    │  (Cleaned)   │     │ (Enriched)   │                  │
+│  └──────────────┘    └──────────────┘     └──────────────┘                  │
+│                                                 │                           │
+│                                                 ▼                           │
+│                      ┌─────────────────────────────────────────┐            │
+│                      │           NLP Pipeline                  │            │
+│                      │  • Side Effect Extraction (9 categories)│            │
+│                      │  • Sentiment Analysis                   │            │
+│                      │  • Topic Modeling (LDA, 12 topics)      │            │
+│                      └─────────────────────────────────────────┘            │
 │                                                │                            │
 │                                                ▼                            │
-│                      ┌─────────────────────────────────────────┐           │
-│                      │           NLP Pipeline                   │           │
-│                      │  • Side Effect Extraction (9 categories) │           │
-│                      │  • Sentiment Analysis                    │           │
-│                      │  • Topic Modeling (LDA, 12 topics)       │           │
-│                      └─────────────────────────────────────────┘           │
+│                      ┌─────────────────────────────────────────┐            │
+│                      │         Statistical Testing             │            │
+│                      │  • Mann-Whitney U / t-tests             │            │
+│                      │  • Effect sizes (Cohen's d)             │            │
+│                      │  • Benjamini-Hochberg correction        │            │
+│                      └─────────────────────────────────────────┘            │
 │                                                │                            │
-│                                                ▼                            │
-│                      ┌─────────────────────────────────────────┐           │
-│                      │         Statistical Testing              │           │
-│                      │  • Mann-Whitney U / t-tests              │           │
-│                      │  • Effect sizes (Cohen's d)              │           │
-│                      │  • Benjamini-Hochberg correction         │           │
-│                      └─────────────────────────────────────────┘           │
-│                                                │                            │
-│         ┌──────────────────────────────────────┼──────────────────┐        │
-│         ▼                                      ▼                  ▼        │
-│  ┌─────────────┐              ┌─────────────────────┐    ┌─────────────┐   │
-│  │ Predictive  │              │    Recommender      │    │  Retrieval  │   │
-│  │   Models    │              │      System         │    │    Index    │   │
-│  │ (XGBoost)   │              │ (Candidate+Ranking) │    │  (TF-IDF)   │   │
-│  └─────────────┘              └─────────────────────┘    └─────────────┘   │
-│         │                              │                        │          │
-│         └──────────────────────────────┼────────────────────────┘          │
+│         ┌──────────────────────────────────────┼──────────────────┐         │
+│         ▼                                      ▼                  ▼         │
+│  ┌─────────────┐              ┌─────────────────────┐    ┌─────────────┐    │
+│  │ Predictive  │              │    Recommender      │    │  Retrieval  │    │
+│  │   Models    │              │      System         │    │    Index    │    │
+│  │ (XGBoost)   │              │ (Candidate+Ranking) │    │  (TF-IDF)   │    │
+│  └─────────────┘              └─────────────────────┘    └─────────────┘    │
+│         │                              │                        │           │
+│         └──────────────────────────────┼────────────────────────┘           │
 │                                        ▼                                    │
-│                      ┌─────────────────────────────────────────┐           │
-│                      │         Streamlit Dashboard              │           │
-│                      │  • Social Listening Analytics            │           │
-│                      │  • Hypothesis Testing Results            │           │
-│                      │  • Drug Recommendations                  │           │
-│                      │  • Semantic Search Interface             │           │
-│                      └─────────────────────────────────────────┘           │
+│                      ┌─────────────────────────────────────────┐            │
+│                      │         Streamlit Dashboard             │            │
+│                      │  • Social Listening Analytics           │            │
+│                      │  • Hypothesis Testing Results           │            │
+│                      │  • Drug Recommendations                 │            │
+│                      │  • Semantic Search Interface            │            │
+│                      └─────────────────────────────────────────┘            │
 │                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
