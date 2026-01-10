@@ -1,7 +1,7 @@
 [project]
 name = "pharmapulse"
 version = "0.1.0"
-description = "Social listening + analytics + recommender over drug reviews (ZS-style portfolio project)"
+description = "Social listening + analytics + recommender over drug reviews"
 requires-python = ">=3.10"
 
 [tool.ruff]
