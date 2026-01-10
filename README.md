@@ -1,6 +1,6 @@
-# PharmaPulse 💊📊
+# PharmaPulse 💊📊 - Live(https://pharmapulse-jeevan.streamlit.app/)
 
-**Pharmaceutical Social Listening & Drug Experience Analytics Platform**
+**Pharmaceutical Social Listening & Drug Experience Analytics Platform** 
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
