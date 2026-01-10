@@ -1,4 +1,4 @@
-# PharmaPulse — ZS-style Case Study (Template)
+# PharmaPulse —  Case Study (Template)
 
 ## Executive summary
 - Insight 1:
