@@ -227,7 +227,7 @@ def render_overview(df, filtered_df):
         st.dataframe(cond_stats, use_container_width=True)
     
     with col2:
-        st.subheader("😊 Sentiment Distribution")
+        st.subheader("Sentiment Distribution")
         if "overall_sentiment" in filtered_df.columns:
             fig = px.histogram(
                 filtered_df, x="overall_sentiment", nbins=30,
