@@ -1,0 +1,181 @@
+# PharmaPulse Configuration
+# =========================
+
+# Data Paths
+data:
+  raw_dir: "data/raw"
+  bronze_dir: "data/bronze"
+  silver_dir: "data/silver"
+  gold_dir: "data/gold"
+  processed_dir: "data/processed"
+
+# Dataset Info
+dataset:
+  name: "UCI Drug Review"
+  source: "druglib.com"
+  train_file: "drugsComTrain_raw.tsv"
+  test_file: "drugsComTest_raw.tsv"
+  huggingface_id: "dd-n-kk/uci-drug-review-cleaned"
+
+# NLP Configuration
+nlp:
+  spacy_model: "en_core_web_sm"
+  embedding_model: "all-MiniLM-L6-v2"
+  max_sequence_length: 512
+  batch_size: 32
+  
+  # Topic Modeling
+  topic_model:
+    min_topic_size: 50
+    n_gram_range: [1, 2]
+    top_n_words: 10
+    nr_topics: "auto"  # or integer
+    
+  # Sentiment Analysis
+  sentiment:
+    aspects:
+      - "effectiveness"
+      - "side_effects"
+      - "ease_of_use"
+      - "overall"
+    threshold_positive: 0.1
+    threshold_negative: -0.1
+
+# Side Effects Keywords
+side_effects:
+  gastrointestinal:
+    - "nausea"
+    - "vomiting"
+    - "diarrhea"
+    - "constipation"
+    - "stomach"
+    - "appetite"
+  neurological:
+    - "headache"
+    - "dizziness"
+    - "drowsiness"
+    - "insomnia"
+    - "brain fog"
+    - "fatigue"
+  psychological:
+    - "anxiety"
+    - "depression"
+    - "mood"
+    - "irritability"
+    - "suicidal"
+  weight:
+    - "weight gain"
+    - "weight loss"
+    - "appetite increase"
+    - "appetite decrease"
+  sexual:
+    - "libido"
+    - "erectile"
+    - "sexual dysfunction"
+    - "orgasm"
+  cardiovascular:
+    - "heart"
+    - "blood pressure"
+    - "palpitations"
+    - "chest pain"
+
+# Drug Classes (for analysis)
+drug_classes:
+  ssri:
+    - "Lexapro"
+    - "Zoloft"
+    - "Prozac"
+    - "Paxil"
+    - "Celexa"
+  snri:
+    - "Effexor"
+    - "Cymbalta"
+    - "Pristiq"
+  benzodiazepine:
+    - "Xanax"
+    - "Klonopin"
+    - "Ativan"
+    - "Valium"
+  stimulant:
+    - "Adderall"
+    - "Ritalin"
+    - "Vyvanse"
+    - "Concerta"
+
+# Statistical Testing
+statistics:
+  alpha: 0.05
+  min_sample_size: 30
+  multiple_testing_method: "fdr_bh"  # Benjamini-Hochberg
+  confidence_level: 0.95
+  
+  # Effect Size Thresholds (Cohen's d)
+  effect_size:
+    small: 0.2
+    medium: 0.5
+    large: 0.8
+
+# Predictive Modeling
+modeling:
+  # Target Variables
+  targets:
+    rating_regression: "rating"
+    satisfaction_binary: "high_satisfaction"  # rating >= 7
+    discontinuation_risk: "discontinuation_risk"
+  
+  # Train/Test Split
+  test_size: 0.2
+  random_state: 42
+  
+  # XGBoost Parameters
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    early_stopping_rounds: 20
+    
+  # LightGBM Parameters
+  lightgbm:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    num_leaves: 31
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+
+# Recommender System
+recommender:
+  # Candidate Generation
+  min_reviews_per_drug: 10
+  top_k_candidates: 20
+  
+  # Ranking
+  ranking_features:
+    - "predicted_satisfaction"
+    - "avg_rating"
+    - "review_count"
+    - "sentiment_score"
+    - "side_effect_rate"
+  
+  # Evaluation
+  eval_k: [5, 10, 20]
+
+# Retrieval (Vector Search)
+retrieval:
+  index_type: "IVFFlat"  # or "Flat" for exact search
+  nlist: 100  # number of clusters for IVF
+  nprobe: 10  # clusters to search
+  top_k: 10
+
+# Dashboard
+dashboard:
+  title: "PharmaPulse Analytics"
+  theme: "dark"
+  port: 8501
+  
+# Logging
+logging:
+  level: "INFO"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
